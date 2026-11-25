@@ -1,4 +1,9 @@
 # Add the newest item first. The text field supports simple Markdown links.
+- date: "November 25, 2026"
+  category: "Ph.D. Milestone"
+  title: "Successful Ph.D. Defense"
+  text: "Successfully defended my doctoral dissertation at Tsinghua University."
+
 - date: "September 2026"
   category: "Award"
   title: "National Scholarship for Doctoral Students"
