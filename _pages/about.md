@@ -104,9 +104,7 @@ redirect_from:
       <a class="research-card research-card--gold" href="/research/correlation-function-imaging/">
         <span class="research-card__index">03</span>
         <h3>Correlation Function Imaging</h3>
-        <figure class="research-card__visual">
-          <img src="/assets/images/home/physics-correlation-imaging.jpg" alt="Femtoscopic correlation function imaging concept">
-        </figure>
+        {% include femtoscopy-illustration.html %}
         <div class="research-card__content">
           <p>
             Femtoscopic imaging reconstructs freeze-out source functions from two-particle correlation functions

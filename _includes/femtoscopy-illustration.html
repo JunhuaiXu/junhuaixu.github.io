@@ -1,0 +1,49 @@
+{% assign femto_nucleons = '49:16:n,31:22:p,66:25:p,17:40:n,83:43:n,17:61:p,80:65:p,31:79:n,64:81:n,42:88:p,57:90:n,46:33:p,65:44:n,32:44:n,28:61:p,49:50:n,61:61:p,45:66:p,70:58:n' | split: ',' %}
+<figure class="research-card__visual femto-illustration" role="img" aria-label="Schematic of two heavy nuclei colliding and forming an expanding source that emits many particles. Two highlighted protons leave along nearby directions.">
+  <div class="femto-illustration__scene" aria-hidden="true">
+    {% assign femto_ion_sides = 'left,right' | split: ',' %}
+    {% for side in femto_ion_sides %}
+      <div class="femto-ion femto-ion--{{ side }}">
+        {% for nucleon in femto_nucleons %}
+          {% assign femto_particle = nucleon | split: ':' %}
+          <span class="femto-ion__nucleon femto-ion__nucleon--{{ femto_particle[2] }}" style="--x: {{ femto_particle[0] }}%; --y: {{ femto_particle[1] }}%"></span>
+        {% endfor %}
+      </div>
+    {% endfor %}
+    <span class="femto-source"></span>
+    <div class="femto-spray">
+      <span style="--angle: -171deg; --reach: 36%; --lag: 0.08s"></span>
+      <span style="--angle: -155deg; --reach: 28%; --lag: 0.29s"></span>
+      <span style="--angle: -142deg; --reach: 39%; --lag: 0.04s"></span>
+      <span style="--angle: -129deg; --reach: 29%; --lag: 0.39s"></span>
+      <span style="--angle: -113deg; --reach: 33%; --lag: 0.16s"></span>
+      <span style="--angle: -96deg; --reach: 36%; --lag: 0.32s"></span>
+      <span style="--angle: -78deg; --reach: 29%; --lag: 0.19s"></span>
+      <span style="--angle: -63deg; --reach: 39%; --lag: 0.12s"></span>
+      <span style="--angle: -45deg; --reach: 30%; --lag: 0.42s"></span>
+      <span style="--angle: 2deg; --reach: 38%; --lag: 0.21s"></span>
+      <span style="--angle: 20deg; --reach: 41%; --lag: 0.05s"></span>
+      <span style="--angle: 36deg; --reach: 33%; --lag: 0.29s"></span>
+      <span style="--angle: 58deg; --reach: 32%; --lag: 0.18s"></span>
+      <span style="--angle: 78deg; --reach: 27%; --lag: 0.37s"></span>
+      <span style="--angle: 99deg; --reach: 25%; --lag: 0.12s"></span>
+      <span style="--angle: 121deg; --reach: 31%; --lag: 0.31s"></span>
+      <span style="--angle: 140deg; --reach: 35%; --lag: 0.06s"></span>
+      <span style="--angle: 159deg; --reach: 29%; --lag: 0.35s"></span>
+    </div>
+    <div class="femto-ray femto-ray--upper"><span class="femto-ray__proton">p</span></div>
+    <div class="femto-ray femto-ray--lower"><span class="femto-ray__proton">p</span></div>
+    <span class="femto-illustration__caption">Proton pair emission</span>
+  </div>
+</figure>
+<script>
+  (() => {
+    if (!('IntersectionObserver' in window)) return;
+    const figure = document.currentScript.previousElementSibling;
+    figure.classList.add('femto-illustration--offscreen');
+    const observer = new IntersectionObserver(([entry]) => {
+      figure.classList.toggle('femto-illustration--offscreen', !entry.isIntersecting);
+    });
+    observer.observe(figure);
+  })();
+</script>

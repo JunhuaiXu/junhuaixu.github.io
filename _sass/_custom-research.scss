@@ -2141,6 +2141,236 @@
   }
 }
 
+.femto-illustration__scene {
+  --femto-cycle: 5.1s;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: inherit;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 44% 52%, rgba(104, 71, 77, 0.27), transparent 64%),
+    linear-gradient(145deg, #19273c 0%, #101827 63%, #0b1220 100%);
+}
+
+.femto-illustration__caption {
+  position: absolute;
+  right: 0;
+  bottom: 7%;
+  left: 0;
+  color: #e6d9cb;
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+}
+
+.femto-ion {
+  position: absolute;
+  top: var(--beam-y);
+  left: var(--impact-x);
+  width: 37%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(108, 144, 196, 0.2), transparent 72%);
+  opacity: 0.38;
+}
+
+.femto-ion--left {
+  --start-x: 20%;
+  --impact-x: 36%;
+  --beam-y: 55%;
+}
+
+.femto-ion--right {
+  --start-x: 78%;
+  --impact-x: 54%;
+  --beam-y: 48%;
+}
+
+.femto-ion__nucleon {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 25%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 29% 25%, rgba(252, 248, 255, 0.47), transparent 35%),
+    radial-gradient(circle at 35% 27%, var(--ion-light), var(--ion-mid) 52%, var(--ion-dark) 82%);
+  box-shadow: inset 0 0 0 1px rgba(235, 241, 255, 0.12), 1px 2px 5px rgba(3, 7, 19, 0.5);
+}
+
+.femto-ion__nucleon--p {
+  --ion-light: #efa09a;
+  --ion-mid: #a75162;
+  --ion-dark: #5a2b44;
+}
+
+.femto-ion__nucleon--n {
+  --ion-light: #add8fb;
+  --ion-mid: #4c75af;
+  --ion-dark: #263a63;
+}
+
+.femto-source {
+  position: absolute;
+  top: 51%;
+  left: 45%;
+  width: 46%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 48% 48%, #fff0cb 0%, #ed9a73 12%, rgba(213, 110, 100, 0.76) 30%, rgba(109, 77, 123, 0.29) 55%, transparent 70%);
+  opacity: 0.57;
+}
+
+.femto-source::after {
+  position: absolute;
+  inset: 15%;
+  border: 1px solid rgba(255, 195, 146, 0.36);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(237, 154, 115, 0.32);
+  content: "";
+}
+
+.femto-spray {
+  position: absolute;
+  inset: 0;
+}
+
+.femto-spray span {
+  --particle-color: #9bbad7;
+  position: absolute;
+  top: 51%;
+  left: 45%;
+  width: var(--reach);
+  height: 1px;
+  transform: rotate(var(--angle));
+  transform-origin: left center;
+  background: linear-gradient(to right, transparent 55%, var(--particle-color));
+  opacity: 0.48;
+}
+
+.femto-spray span:nth-child(3n + 1) {
+  --particle-color: #e0a892;
+}
+
+.femto-spray span::after {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 0.25rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--particle-color);
+  box-shadow: 0 0 0.25rem var(--particle-color);
+  content: "";
+}
+
+.femto-ray {
+  position: absolute;
+  top: var(--emission-y);
+  left: 46%;
+  width: var(--flight);
+  height: 2px;
+  transform: rotate(var(--heading));
+  transform-origin: left center;
+  border-radius: 99px;
+  background: linear-gradient(to right, transparent 6%, rgba(255, 152, 115, 0.35) 53%, #ffb69e 100%);
+}
+
+.femto-ray--upper {
+  --emission-y: 47%;
+  --heading: -27deg;
+  --upright: 27deg;
+  --flight: 43%;
+  --emission-delay: 0s;
+}
+
+.femto-ray--lower {
+  --emission-y: 56%;
+  --heading: -12deg;
+  --upright: 12deg;
+  --flight: 40%;
+  --emission-delay: 0.13s;
+}
+
+.femto-ray__proton {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  display: grid;
+  width: 1.05rem;
+  aspect-ratio: 1;
+  place-items: center;
+  transform: translate(-50%, -50%) rotate(var(--upright));
+  border: 1px solid rgba(255, 238, 225, 0.82);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #ffd7bd, #f98076 74%);
+  box-shadow: 0 0 10px rgba(255, 155, 124, 0.58);
+  color: #412632;
+  font-size: 0.72rem;
+  font-weight: 750;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .femto-ion {
+    animation: femto-collision var(--femto-cycle) ease-in-out infinite both;
+  }
+
+  .femto-source {
+    animation: femto-expansion var(--femto-cycle) ease-out infinite both;
+  }
+
+  .femto-spray span {
+    animation: femto-particle-flight var(--femto-cycle) linear var(--lag) infinite both;
+  }
+
+  .femto-ray {
+    animation: femto-emission var(--femto-cycle) linear var(--emission-delay) infinite both;
+  }
+
+  .femto-illustration--offscreen .femto-illustration__scene * {
+    animation-play-state: paused;
+  }
+
+  @keyframes femto-collision {
+    0% { left: var(--start-x); opacity: 0; }
+    8% { left: var(--start-x); opacity: 1; }
+    31% { left: var(--impact-x); opacity: 1; }
+    57% { left: var(--impact-x); opacity: 0.2; }
+    84%, 100% { left: var(--impact-x); opacity: 0; }
+  }
+
+  @keyframes femto-expansion {
+    0%, 24% { transform: translate(-50%, -50%) scale(0.32); opacity: 0; }
+    34% { transform: translate(-50%, -50%) scale(0.72); opacity: 0.97; }
+    57% { transform: translate(-50%, -50%) scale(1.12); opacity: 0.7; }
+    79% { transform: translate(-50%, -50%) scale(1.29); opacity: 0.53; }
+    100% { transform: translate(-50%, -50%) scale(1.43); opacity: 0; }
+  }
+
+  @keyframes femto-emission {
+    0%, 40% { width: 0; opacity: 0; }
+    47% { width: 7%; opacity: 1; }
+    83% { width: var(--flight); opacity: 1; }
+    96%, 100% { width: var(--flight); opacity: 0; }
+  }
+
+  @keyframes femto-particle-flight {
+    0%, 33% { width: 0; opacity: 0; }
+    43% { width: 10%; opacity: 0.73; }
+    78% { width: var(--reach); opacity: 0.56; }
+    91%, 100% { width: var(--reach); opacity: 0; }
+  }
+}
+
 .home-section--physics .research-card h3 {
   display: flex;
   align-items: flex-start;
