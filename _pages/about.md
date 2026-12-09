@@ -80,20 +80,24 @@ redirect_from:
         </div>
       </a>
 
-      <a class="research-card research-card--teal" href="/research/atmospheric-neutrino-simulation/">
+      <article class="research-card research-card--teal">
         <span class="research-card__index">02</span>
-        <h3>Atmospheric Neutrino Simulation</h3>
-        <figure class="research-card__visual">
-          <img src="/assets/images/home/physics-atmospheric-neutrino.png" alt="Atmospheric neutrino crossing an underwater detector array">
+        <h3 id="atmospheric-neutrino-title">Atmospheric Neutrino Simulation</h3>
+        <figure class="research-card__visual neutrino-animation" data-neutrino-animation>
+          <div class="neutrino-animation__frame">
+            <img src="{{ '/assets/images/home/physics-atmospheric-neutrino.png' | relative_url }}" width="900" height="726" alt="An incoming neutrino illustrated against a deep-sea optical detector array">
+            <canvas width="900" height="726" aria-hidden="true" hidden></canvas>
+            <button class="neutrino-animation__toggle" type="button" aria-label="Pause neutrino animation" hidden>Ⅱ</button>
+          </div>
         </figure>
         <div class="research-card__content">
           <p>
             Using detector simulations to explore how different deep-sea Cherenkov array configurations affect
             sensitivity to GeV atmospheric-neutrino oscillation parameters in the context of Hai-Ling/TRIDENT.
           </p>
-          <span class="research-card__cta">Read More &rarr;</span>
+          <a class="research-card__cta neutrino-animation__card-link" href="/research/atmospheric-neutrino-simulation/" aria-labelledby="atmospheric-neutrino-title">Read More &rarr;</a>
         </div>
-      </a>
+      </article>
 
       <a class="research-card research-card--gold" href="/research/correlation-function-imaging/">
         <span class="research-card__index">03</span>
@@ -111,6 +115,8 @@ redirect_from:
       </a>
     </div>
   </section>
+
+  <script src="{{ '/assets/js/neutrino-animation.js' | relative_url }}?v={{ site.github.build_revision }}" defer></script>
 
   <section id="ai-methods" class="home-section home-section--ai">
     <div class="section-heading">
