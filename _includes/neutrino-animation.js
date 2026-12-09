@@ -7,7 +7,6 @@
   if (!ctx) return;
 
   const sourceImage = figure.querySelector('img');
-  const toggle = figure.querySelector('button');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
   const width = canvas.width;
@@ -362,7 +361,6 @@
   let elapsed = motion.matches ? 2150 : 0;
   let frame = null;
   let previousTime = null;
-  let playbackRequested = !motion.matches;
   let onScreen = !('IntersectionObserver' in window);
 
   function tick(now) {
@@ -373,9 +371,7 @@
   }
 
   function syncPlayback() {
-    toggle.textContent = playbackRequested ? 'Ⅱ' : '▶';
-    toggle.setAttribute('aria-label', playbackRequested ? 'Pause neutrino animation' : 'Play neutrino animation');
-    const shouldPlay = playbackRequested && onScreen && !document.hidden;
+    const shouldPlay = !motion.matches && onScreen && !document.hidden;
     if (shouldPlay && frame === null) {
       previousTime = null;
       frame = requestAnimationFrame(tick);
@@ -392,7 +388,6 @@
     draw(elapsed);
     sourceImage.alt = 'Schematic of a muon track and an electron-neutrino cascade lighting an underwater optical array in turn';
     canvas.hidden = false;
-    toggle.hidden = false;
 
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(([entry]) => {
@@ -402,13 +397,8 @@
       observer.observe(figure);
     }
 
-    toggle.addEventListener('click', () => {
-      playbackRequested = !playbackRequested;
-      syncPlayback();
-    });
     document.addEventListener('visibilitychange', syncPlayback);
     motion.addEventListener('change', () => {
-      playbackRequested = !motion.matches;
       if (motion.matches) {
         elapsed = 2150;
         draw(elapsed);

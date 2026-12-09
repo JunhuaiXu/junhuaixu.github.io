@@ -1920,38 +1920,8 @@
   inset: 0;
 }
 
-.neutrino-animation__toggle {
-  position: absolute;
-  z-index: 2;
-  right: 0.32rem;
-  bottom: 0.32rem;
-  width: 1.45rem;
-  height: 1.45rem;
-  padding: 0;
-  border: 1px solid rgba(206, 230, 251, 0.65);
-  border-radius: 50%;
-  background: #142238;
-  color: #eaf8ff;
-  font: 600 0.72rem / 1 system-ui, sans-serif;
-  cursor: pointer;
-}
-
 .neutrino-animation__frame [hidden] {
   display: none;
-}
-
-.neutrino-animation__card-link::after {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  border-radius: inherit;
-  content: "";
-}
-
-.neutrino-animation__card-link:focus-visible::after,
-.neutrino-animation__toggle:focus-visible {
-  outline: 2px solid #4cb5db;
-  outline-offset: 2px;
 }
 
 @media (max-width: 640px) {
