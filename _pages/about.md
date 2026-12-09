@@ -85,7 +85,10 @@ redirect_from:
         <h3 id="atmospheric-neutrino-title">Atmospheric Neutrino Simulation</h3>
         <figure class="research-card__visual neutrino-animation" data-neutrino-animation>
           <div class="neutrino-animation__frame">
-            <img src="{{ '/assets/images/home/physics-atmospheric-neutrino.png' | relative_url }}" width="900" height="726" alt="An incoming neutrino illustrated against a deep-sea optical detector array">
+            <picture>
+              <source type="image/webp" srcset="{{ '/assets/images/home/physics-atmospheric-neutrino.webp' | relative_url }}">
+              <img src="{{ '/assets/images/home/physics-atmospheric-neutrino.png' | relative_url }}" width="900" height="726" alt="An incoming neutrino illustrated against a deep-sea optical detector array">
+            </picture>
             <canvas width="900" height="726" aria-hidden="true" hidden></canvas>
             <button class="neutrino-animation__toggle" type="button" aria-label="Pause neutrino animation" hidden>Ⅱ</button>
           </div>
@@ -116,7 +119,7 @@ redirect_from:
     </div>
   </section>
 
-  <script src="{{ '/assets/js/neutrino-animation.js' | relative_url }}?v={{ site.github.build_revision }}" defer></script>
+  <script src="{{ '/assets/js/neutrino-animation.js' | relative_url }}?v={{ site.github.build_revision }}" async></script>
 
   <section id="ai-methods" class="home-section home-section--ai">
     <div class="section-heading">
