@@ -70,9 +70,7 @@ redirect_from:
       <a class="research-card research-card--purple" href="/research/short-range-correlations/">
         <span class="research-card__index">01</span>
         <h3>Short-Range Correlations in Nuclei</h3>
-        <figure class="research-card__visual research-card__visual--contain">
-          <img src="/assets/images/home/physics-short-range-correlations-new.png" alt="Short-range correlated neutron-proton pair">
-        </figure>
+        {% include src-pair-illustration.html %}
         <div class="research-card__content">
           <p>
             Hard bremsstrahlung \(\gamma\) rays as a sensitive electromagnetic probe of SRC-induced high-momentum nucleons in

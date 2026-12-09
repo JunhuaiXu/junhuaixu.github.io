@@ -1900,6 +1900,211 @@
   object-position: center;
 }
 
+.src-pair__scene {
+  --src-cycle: 2.2s;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: inherit;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 47%, rgba(54, 91, 155, 0.4), transparent 62%),
+    linear-gradient(145deg, #141f35, #080e1c 80%);
+  color: #e6edf9;
+}
+
+.src-pair__caption {
+  position: absolute;
+  z-index: 1;
+  font-size: 0.63rem;
+  line-height: 1.15;
+  right: 0;
+  bottom: 7%;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32em;
+  font-weight: 600;
+}
+
+.src-pair__key {
+  width: 0.65em;
+  height: 0.65em;
+  border-radius: 50%;
+}
+
+.src-pair__key--proton {
+  background: #ff7377;
+}
+
+.src-pair__key--neutron {
+  margin-left: 0.95em;
+  background: #6dbeff;
+}
+
+.src-pair__nucleus {
+  --nucleon-diameter: 19%;
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 66%;
+  max-width: 74%;
+  height: 82%;
+  transform: translate(-50%, -50%);
+}
+
+.src-pair__nucleus::before {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(148, 184, 236, 0.18);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(96, 135, 194, 0.24), transparent 73%);
+  box-shadow: 0 0 18px rgba(78, 134, 225, 0.17);
+  content: "";
+}
+
+.src-pair__shell,
+.src-pair__axis {
+  position: absolute;
+  inset: 0;
+}
+
+.src-pair__shell--back {
+  opacity: 0.63;
+  filter: saturate(0.65) brightness(0.78);
+}
+
+.src-pair__shell--front {
+  filter: saturate(0.57) brightness(0.78);
+}
+
+.src-pair__sphere {
+  position: absolute;
+  top: var(--y, 50%);
+  left: var(--x, 50%);
+  width: var(--nucleon-diameter);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 29% 23%, rgba(255, 255, 255, 0.54), transparent 33%),
+    radial-gradient(circle at 33% 25%, var(--light), var(--base) 48%, var(--shade) 81%, var(--rim));
+  box-shadow: inset 0 0 0 1px rgba(224, 235, 255, 0.15), 2px 4px 8px rgba(2, 6, 17, 0.45);
+}
+
+.src-pair__sphere--red {
+  --light: #ffaba6;
+  --base: #dc4e5f;
+  --shade: #722944;
+  --rim: #c75a69;
+}
+
+.src-pair__sphere--blue {
+  --light: #adddff;
+  --base: #448bdf;
+  --shade: #264777;
+  --rim: #528ecd;
+}
+
+.src-pair__axis {
+  transform: rotate(-23deg);
+}
+
+.src-pair__halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 45%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 217, 255, 0.45), rgba(130, 151, 243, 0.15) 42%, transparent 70%);
+  opacity: 0.24;
+  animation: src-pair-contact var(--src-cycle) linear infinite;
+}
+
+.src-pair__track {
+  position: absolute;
+  inset: 0;
+  transform: translateX(var(--separation));
+  animation: src-pair-travel var(--src-cycle) ease-in-out infinite;
+}
+
+.src-pair__track--proton {
+  --separation: -11.5%;
+  --nearest: -5.5%;
+  --arrow-color: #ff8a91;
+}
+
+.src-pair__track--neutron {
+  --separation: 11.5%;
+  --nearest: 5.5%;
+  --arrow-color: #84ccff;
+}
+
+.src-pair__particle {
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%) rotate(23deg);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 750;
+  line-height: 1;
+  text-shadow: 0 1px 3px #111827;
+  box-shadow: inset 0 0 0 1px rgba(240, 247, 255, 0.48), 0 0 12px rgba(207, 224, 255, 0.42);
+}
+
+.src-pair__track--neutron .src-pair__particle {
+  animation: src-pair-overlap var(--src-cycle) linear infinite;
+}
+
+.src-pair__arrow {
+  position: absolute;
+  top: 50%;
+  left: 61%;
+  width: 22%;
+  height: 0.6rem;
+  transform: translateY(-50%);
+  clip-path: polygon(0 39%, 76% 39%, 76% 0, 100% 50%, 76% 100%, 76% 61%, 0 61%);
+  background: var(--arrow-color);
+  animation: src-pair-momentum var(--src-cycle) linear infinite;
+}
+
+.src-pair__track--proton .src-pair__arrow {
+  right: 61%;
+  left: auto;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+@keyframes src-pair-travel {
+  0%, 100% { transform: translateX(var(--separation)); }
+  46%, 50% { transform: translateX(var(--nearest)); }
+}
+
+@keyframes src-pair-contact {
+  0%, 26%, 75%, 100% { opacity: 0.24; }
+  46%, 54% { opacity: 1; }
+}
+
+@keyframes src-pair-overlap {
+  0%, 27%, 72%, 100% { opacity: 1; }
+  46%, 51% { opacity: 0.85; }
+}
+
+@keyframes src-pair-momentum {
+  0%, 20%, 100% { opacity: 0.88; }
+  36%, 51% { opacity: 0; }
+  65%, 91% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .src-pair:not(.src-pair--play) .src-pair__scene * {
+    animation: none;
+  }
+}
+
 .home-section--physics .research-card h3 {
   display: flex;
   align-items: flex-start;
