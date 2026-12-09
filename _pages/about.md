@@ -36,26 +36,20 @@ redirect_from:
 
     <p class="home-kicker">About Me</p>
     <p class="home-lead">
-      Hi, I am a Ph.D. candidate in the Department of Physics at <strong>Tsinghua University</strong>, advised by
-      Prof. <a href="https://inspirehep.net/authors/1062622" target="_blank" rel="noopener"><strong>Zhigang Xiao</strong></a>.
-      My research lies at the intersection of <strong>experimental nuclear physics</strong>,
-      <strong>detector instrumentation</strong>, and <strong>scientific computing</strong>.
-    </p>
-    <p class="home-lead">
-      I study short-range correlations and femtoscopic source functions in heavy-ion collisions, together with
-      atmospheric-neutrino reconstruction in sparse underwater detectors. Across these projects, I connect
-      detector calibration, response simulation, event reconstruction, inverse methods, and statistical inference
-      to physics observables, and develop <strong>machine-learning methods grounded in detector response and
-      physics-level validation</strong>.
+      My doctoral research at Tsinghua University, under the supervision of
+      Prof. <a href="https://inspirehep.net/authors/1062622" target="_blank" rel="noopener"><strong>Zhigang Xiao</strong></a>,
+      used hard gamma-ray spectra from heavy-ion collisions to constrain short-range correlations in nuclei.
+      I also developed a femtoscopic imaging method to reconstruct the distribution of particle-pair emission
+      separations from two-particle correlation functions. For atmospheric neutrinos, I use graph neural networks
+      to reconstruct events in sparse underwater detectors, and I assess how reconstruction performance affects
+      sensitivity to neutrino oscillation parameters.
     </p>
     <div class="research-vision">
       <p class="research-vision__title">Research Vision</p>
       <p>
-        My long-term goal is to develop <strong>interpretable reconstruction and inference methods</strong>
-        that connect instrument response to underlying physical quantities across data-intensive scientific
-        applications. By combining forward modeling, inverse methods, statistical inference, and
-        physics-informed machine learning, I aim to extract reliable information from noisy and incomplete
-        measurements, supported by rigorous simulation- and data-based validation.
+        I want to develop reconstruction and inference methods that show which features are supported by indirect
+        measurements and how strongly they depend on models of the instrument response. My goal is to carry those
+        uncertainties through to the final physical quantities we infer.
       </p>
     </div>
     <!-- <a class="home-button" href="/assets/CV_JunhuaiXu.pdf" target="_blank" rel="noopener">Curriculum Vitae</a> -->
