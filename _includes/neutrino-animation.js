@@ -42,7 +42,7 @@
     y: start.y + (finish.y - start.y) * fraction
   });
 
-  // Solve for the emission point whose direct ray reaches each module at the Cherenkov angle.
+  /* Solve for the emission point whose direct ray reaches each module at the Cherenkov angle. */
   const trackHits = [
     [828, 594, 19], [821, 656, 22], [657, 381, 18], [695, 383, 14],
     [823, 394, 24], [657, 169, 20], [840, 203, 15], [823, 134, 24]
@@ -61,7 +61,7 @@
     const arrival = emittedAt + distanceToSurface / lightSpeed;
     return [{ center, radius, from, to, emittedAt, arrival }];
   });
-  // Treat the compact shower as a localized source in this two-dimensional view.
+  /* Treat the compact shower as a localized source in this two-dimensional view. */
   const cascadeHits = [
     [185, 393, 24], [309, 383, 18], [397, 394, 24], [482, 383, 19],
     [551, 381, 17], [406, 201, 15], [309, 168, 19], [309, 594, 18], [483, 594, 19]
@@ -91,7 +91,7 @@
       throw error;
     }
 
-    // Quiet the old white line and labels in the display layer, preserving the original PNG.
+    /* Quiet the old white line and labels in the display layer, preserving the original artwork. */
     const labels = [[76, 462, 17], [105, 482, 18], [129, 527, 21], [296, 532, 32], [330, 594, 26], [550, 591, 47]];
     const foreground = [[309, 594, 18], [398, 655, 23], [483, 594, 19], [610, 654, 24]];
     const pixelsRGBA = image.data;
@@ -178,7 +178,7 @@
     ctx.fill();
     ctx.stroke();
 
-    // Mark successive cross sections on the same propagating envelope as the direct rays.
+    /* Mark successive cross sections on the same propagating envelope as the direct rays. */
     for (let emission = Math.floor(distance / 52) * 52; emission > oldest; emission -= 52) {
       const [left, right] = coneEdges(emission, time);
       const span = Math.hypot(left.x - right.x, left.y - right.y);
@@ -335,7 +335,7 @@
       }
     }
 
-    // The leading flash and contacts use the same radius = light speed × time.
+    /* The leading flash and contacts use the same radius = light speed × time. */
     const radius = age * lightSpeed;
     if (radius > 1 && radius < cascadeRange + 35) {
       const alpha = clamp(age / 95) * fadeAfter(radius, cascadeRange - 28, 63);

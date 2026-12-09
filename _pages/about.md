@@ -119,7 +119,7 @@ redirect_from:
     </div>
   </section>
 
-  <script src="{{ '/assets/js/neutrino-animation.js' | relative_url }}?v={{ site.github.build_revision }}" async></script>
+  <script>{% include neutrino-animation.js %}</script>
 
   <section id="ai-methods" class="home-section home-section--ai">
     <div class="section-heading">
