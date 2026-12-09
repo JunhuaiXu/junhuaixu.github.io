@@ -85,8 +85,9 @@ redirect_from:
         <h3>Atmospheric Neutrino Simulation</h3>
         <figure class="research-card__visual neutrino-animation" data-neutrino-animation>
           <div class="neutrino-animation__frame">
+            {% capture neutrino_background %}{% include neutrino-card-background.base64 %}{% endcapture %}
             <picture>
-              <source type="image/webp" srcset="{{ '/assets/images/home/physics-atmospheric-neutrino.webp' | relative_url }}">
+              <source type="image/webp" srcset="data:image/webp;base64,{{ neutrino_background | strip_newlines | strip }}">
               <img src="{{ '/assets/images/home/physics-atmospheric-neutrino.png' | relative_url }}" width="900" height="726" alt="An incoming neutrino illustrated against a deep-sea optical detector array">
             </picture>
             <canvas width="900" height="726" aria-hidden="true" hidden></canvas>

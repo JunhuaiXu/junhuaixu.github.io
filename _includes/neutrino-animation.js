@@ -229,7 +229,8 @@
     ctx.strokeStyle = 'rgba(163, 196, 240, 0.74)';
     ctx.lineWidth = 1.8;
     ctx.beginPath();
-    ctx.roundRect(x, y, 73, 53, 10);
+    if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, 73, 53, 10);
+    else ctx.rect(x, y, 73, 53);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = '#edf5ff';
@@ -381,13 +382,19 @@
     }
   }
 
-  function initialize() {
+  function refreshBackground() {
     if (!sourceImage.naturalWidth) return;
     prepareBackground();
-    if (!background) return;
     draw(elapsed);
+  }
+
+  function initialize() {
     sourceImage.alt = 'Schematic of a muon track and an electron-neutrino cascade lighting an underwater optical array in turn';
     canvas.hidden = false;
+    draw(elapsed);
+
+    if (sourceImage.complete) refreshBackground();
+    else sourceImage.addEventListener('load', refreshBackground, { once: true });
 
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(([entry]) => {
@@ -398,16 +405,17 @@
     }
 
     document.addEventListener('visibilitychange', syncPlayback);
-    motion.addEventListener('change', () => {
+    const updateMotion = () => {
       if (motion.matches) {
         elapsed = 2150;
         draw(elapsed);
       }
       syncPlayback();
-    });
+    };
+    if (typeof motion.addEventListener === 'function') motion.addEventListener('change', updateMotion);
+    else if (typeof motion.addListener === 'function') motion.addListener(updateMotion);
     syncPlayback();
   }
 
-  if (sourceImage.complete) initialize();
-  else sourceImage.addEventListener('load', initialize, { once: true });
+  initialize();
 })();
