@@ -1,9 +1,7 @@
 ---
-layout: single
+layout: profile
 title: "SπRIT Experiment at RIKEN"
 permalink: /experiments/sprit-riken-samurai/
-author_profile: true
-hide_title: true
 excerpt: "Experiment preparation in May-June 2024 and beam-time operations at RIKEN's SAMURAI terminal in November 2024."
 ---
 

@@ -1,9 +1,8 @@
 ---
-layout: single
+layout: profile
 title: "Graph Neural Networks for Neutrino Event Reconstruction"
 permalink: /ai/gnn-neutrino-reconstruction/
-author_profile: true
-hide_title: true
+math: true
 excerpt: "Geometry-aware graph reconstruction for sparse underwater neutrino-detector events."
 ---
 
@@ -31,9 +30,9 @@ excerpt: "Geometry-aware graph reconstruction for sparse underwater neutrino-det
       for the final physics fit.
     </p>
     <p>
-      I developed this workflow for a compact underwater detector concept motivated by TRIDENT. The study is a
-      simulation-stage research project and is not presented as an official detector configuration or a
-      production reconstruction system.
+      I developed this workflow using simulated events in a reference geometry for a deep-sea Cherenkov
+      array. In the context of Hai-Ling/TRIDENT, these simulations allow us to study how detector layout
+      and reconstruction performance affect oscillation measurements.
     </p>
   </section>
 

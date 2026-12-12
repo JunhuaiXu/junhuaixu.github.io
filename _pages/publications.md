@@ -1,9 +1,8 @@
 ---
-layout: single
+layout: profile
 title: "Publications"
 permalink: /publications/
-author_profile: true
-hide_title: true
+math: true
 excerpt: "Selected first-author publications by Junhuai Xu."
 ---
 

@@ -2,370 +2,286 @@
 permalink: /
 title: "Experimental Nuclear Physicist"
 excerpt: "Junhuai Xu develops detector reconstruction, inverse methods, and physics-informed machine learning for nuclear and neutrino experiments."
-author_profile: true
-hide_title: true
+layout: profile
 redirect_from:
   - /about/
   - /about.html
 ---
 
 <div class="home-page">
-  <section id="about" class="home-hero">
-    <img class="home-hero__motif" src="/assets/images/home/nuclear-computing-motif.svg" alt="" aria-hidden="true">
-    <div class="home-hero__intro">
-      <h1 class="home-hero__name">Junhuai Xu</h1>
-      <p class="home-hero__tagline">
-        Experimental Nuclear Physics · Detector Reconstruction · Physics-Informed Inference
+  <section class="hero" aria-label="About me" id="about">
+    <div class="intro">
+      <h1>Junhuai Xu</h1>
+      <p class="meta">
+        <span>Ph.D. Candidate in Physics</span>
+        <span>Tsinghua University</span>
       </p>
-      <p class="home-hero__meta">Ph.D. Candidate, Department of Physics, Tsinghua University</p>
-      <div class="home-hero__actions">
-        <a class="hero-button hero-button--primary" href="{{ site.author.cv | relative_url }}" target="_blank" rel="noopener">
-          <i class="fas fa-file-pdf" aria-hidden="true"></i>
-          <span>CV</span>
-        </a>
-        <a class="hero-button hero-button--secondary" href="{{ site.author.publication_list | relative_url }}" target="_blank" rel="noopener">
-          <i class="fas fa-list-ul" aria-hidden="true"></i>
-          <span>Publications</span>
-        </a>
-        <a class="hero-button hero-button--link" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">
-          <i class="ai ai-google-scholar" aria-hidden="true"></i>
-          <span>Google Scholar</span>
-        </a>
-      </div>
     </div>
+    <div class="bio">
+      <p>
+        My doctoral research at Tsinghua University, under the supervision of
+        Prof. <a href="https://inspirehep.net/authors/1062622" target="_blank" rel="noopener">Zhigang Xiao</a>,
+        used hard gamma-ray spectra from heavy-ion collisions to constrain short-range correlations in nuclei.
+        I also developed a femtoscopic imaging method to reconstruct the distribution of particle-pair emission
+        separations from two-particle correlation functions.
+      </p>
+      <p>
+        For atmospheric neutrinos, I use graph neural networks
+        to reconstruct events in sparse underwater detectors, and I assess how reconstruction performance affects
+        sensitivity to neutrino oscillation parameters.
+      </p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="{{ site.author.cv }}">
+        CV
+        <span>↗</span>
+      </a>
+      <a href="#papers">Publications ↓</a>
+      <a href="{{ site.author.googlescholar | escape }}">Google Scholar ↗</a>
+    </div>
+    <aside class="portrait">
+      <img
+        src="/assets/images/home/junhuai-xu.webp"
+        alt="Junhuai Xu"
+        width="760"
+        height="760"
+        fetchpriority="high"
+      />
+      <div class="social">{% include profile-links.html %}</div>
+    </aside>
+  </section>
 
-    <p class="home-kicker">About Me</p>
-    <p class="home-lead">
-      My doctoral research at Tsinghua University, under the supervision of
-      Prof. <a href="https://inspirehep.net/authors/1062622" target="_blank" rel="noopener"><strong>Zhigang Xiao</strong></a>,
-      used hard gamma-ray spectra from heavy-ion collisions to constrain short-range correlations in nuclei.
-      I also developed a femtoscopic imaging method to reconstruct the distribution of particle-pair emission
-      separations from two-particle correlation functions. For atmospheric neutrinos, I use graph neural networks
-      to reconstruct events in sparse underwater detectors, and I assess how reconstruction performance affects
-      sensitivity to neutrino oscillation parameters.
-    </p>
-    <div class="research-vision">
-      <p class="research-vision__title">Research Vision</p>
+  <section id="physics-research">
+    <div class="row">
+      <h2>Physics Research</h2>
+      <a href="/assets/files/Junhuai_Xu_Research_Statement.pdf">Research statement ↗</a>
+    </div>
+    <div class="grid">
+      <a class="work" href="/research/short-range-correlations/">
+        {% include src-pair-illustration.html %}
+        <h3>Short-Range Correlations</h3>
+        <p>
+          I use hard γ-ray spectra from heavy-ion collisions to constrain the fraction of high-momentum
+          nucleons in nuclei.
+        </p>
+      </a>
+      <a class="work" href="/research/atmospheric-neutrino-simulation/">
+        <figure class="research-card__visual neutrino-animation" data-neutrino-animation>
+          <div class="neutrino-animation__frame">
+            {% capture background %}{% include neutrino-card-background.base64 %}{% endcapture %}
+            <img src="data:image/webp;base64,{{ background | strip_newlines | strip }}"
+                 alt="Underwater optical modules" width="900" height="726">
+            <canvas width="900" height="726" aria-hidden="true" hidden></canvas>
+          </div>
+        </figure>
+        <h3>Atmospheric Neutrinos</h3>
+        <p>
+          I compare deep-sea detector layouts to study how they affect sensitivity to atmospheric neutrino
+          oscillations at GeV energies.
+        </p>
+      </a>
+      <a class="work" href="/research/correlation-function-imaging/">
+        {% include femtoscopy-illustration.html %}
+        <h3>Femtoscopic Imaging</h3>
+        <p>
+          I reconstruct particle-pair emission separations from two-particle correlations without assuming a
+          Gaussian source.
+        </p>
+      </a>
+    </div>
+    <div class="vision">
+      <h3>Research Vision</h3>
       <p>
         I want to develop reconstruction and inference methods that show which features are supported by indirect
         measurements and how strongly they depend on models of the instrument response. My goal is to carry those
         uncertainties through to the final physical quantities we infer.
       </p>
     </div>
-    <!-- <a class="home-button" href="/assets/CV_JunhuaiXu.pdf" target="_blank" rel="noopener">Curriculum Vitae</a> -->
   </section>
 
-  <section id="physics-research" class="home-section home-section--physics">
-    <div class="section-heading">
-      <p class="section-kicker">Physics Research</p>
+  <section id="papers">
+    <div class="row">
+      <h2>Selected Publications</h2>
+      <a href="{{ site.author.publication_list }}">Full publication list ↗</a>
     </div>
-
-    <div class="research-grid research-grid--equal">
-      <a class="research-card research-card--purple" href="/research/short-range-correlations/">
-        <span class="research-card__index">01</span>
-        <h3>Short-Range Correlations in Nuclei</h3>
-        {% include src-pair-illustration.html %}
-        <div class="research-card__content">
-          <p>
-            Hard bremsstrahlung \(\gamma\) rays as a sensitive electromagnetic probe of SRC-induced high-momentum nucleons in
-            low-energy heavy-ion collisions.
-          </p>
-          <span class="research-card__cta">Read More &rarr;</span>
+    <div class="papers">
+      <a href="https://doi.org/10.1103/dhz2-nl56">
+        <small>
+          <span>Physical Review C</span>
+          2026
+        </small>
+        <div>
+          <strong>
+            Experimental study of bremsstrahlung γ-ray emission and short-range correlations in ¹²⁴Sn + ¹²⁴Sn
+            collisions at 25 MeV/nucleon
+          </strong>
+          <em>J. Xu et al. · 113, 044613</em>
         </div>
+        <b>↗</b>
       </a>
-
-      <a class="research-card research-card--teal" href="/research/atmospheric-neutrino-simulation/">
-        <span class="research-card__index">02</span>
-        <h3>Atmospheric Neutrino Simulation</h3>
-        <figure class="research-card__visual neutrino-animation" data-neutrino-animation>
-          <div class="neutrino-animation__frame">
-            {% capture neutrino_background %}{% include neutrino-card-background.base64 %}{% endcapture %}
-            <picture>
-              <source type="image/webp" srcset="data:image/webp;base64,{{ neutrino_background | strip_newlines | strip }}">
-              <img src="{{ '/assets/images/home/physics-atmospheric-neutrino.png' | relative_url }}" width="900" height="726" alt="An incoming neutrino illustrated against a deep-sea optical detector array">
-            </picture>
-            <canvas width="900" height="726" aria-hidden="true" hidden></canvas>
-          </div>
-        </figure>
-        <div class="research-card__content">
-          <p>
-            Using detector simulations to explore how different deep-sea Cherenkov array configurations affect
-            sensitivity to GeV atmospheric-neutrino oscillation parameters in the context of Hai-Ling/TRIDENT.
-          </p>
-          <span class="research-card__cta">Read More &rarr;</span>
+      <a href="https://doi.org/10.1103/jw1p-36pb">
+        <small>
+          <span>Physical Review Research</span>
+          2025
+        </small>
+        <div>
+          <strong>
+            Precise measurement of short-range correlations in nuclei from bremsstrahlung γ-ray emission in
+            low-energy heavy-ion collisions
+          </strong>
+          <em>J. Xu et al. · 7, 043174</em>
         </div>
+        <b>↗</b>
       </a>
-
-      <a class="research-card research-card--gold" href="/research/correlation-function-imaging/">
-        <span class="research-card__index">03</span>
-        <h3>Correlation Function Imaging</h3>
-        {% include femtoscopy-illustration.html %}
-        <div class="research-card__content">
-          <p>
-            Femtoscopic imaging reconstructs freeze-out source functions from two-particle correlation functions
-            without assuming a Gaussian source shape.
-          </p>
-          <span class="research-card__cta">Read More &rarr;</span>
+      <a href="https://doi.org/10.1088/0256-307X/42/3/031401">
+        <small>
+          <span>Chinese Physics Letters</span>
+          2025
+        </small>
+        <div>
+          <strong>
+            Imaging Freeze-Out Sources and Extracting Strong Interaction Parameters in Relativistic Heavy-Ion
+            Collisions
+          </strong>
+          <em>J. Xu et al. · 42, 031401</em>
         </div>
+        <b>↗</b>
       </a>
     </div>
   </section>
 
-  <script>{% include neutrino-animation.js %}</script>
-
-  <section id="ai-methods" class="home-section home-section--ai">
-    <div class="section-heading">
-      <p class="section-kicker">AI &amp; Computational Methods</p>
-    </div>
-
-    <div class="research-grid research-grid--equal">
-      <a class="research-card research-card--purple" href="/ai/richardson-lucy-nuclear-physics/">
-        <span class="research-card__index">01</span>
-        <div class="research-card__content">
-          <h3>Richardson-Lucy Reconstruction in Nuclear Physics</h3>
-          <p>
-            Bayesian Richardson-Lucy deblurring for nuclear-physics inverse problems, from detector-response
-            unfolding to femtoscopic source imaging.
-          </p>
-          <span class="research-card__cta">Read More &rarr;</span>
-        </div>
+  <section class="split" id="ai-methods">
+    <h2>AI &amp; Computational Methods</h2>
+    <div class="methods">
+      <a class="jump" href="/ai/richardson-lucy-nuclear-physics/">
+        <h3>Richardson–Lucy reconstruction</h3>
+        <p>Unfolding γ-ray spectra and imaging particle emission sources.</p>
       </a>
-
-      <a class="research-card research-card--teal" href="/ai/gnn-neutrino-reconstruction/">
-        <span class="research-card__index">02</span>
-        <div class="research-card__content">
-          <h3>Graph Neural Networks for Neutrino Event Reconstruction</h3>
-          <p>
-            Graph-based reconstruction of sparse detector-hit patterns for neutrino event classification,
-            direction reconstruction, and energy estimation.
-          </p>
-          <span class="research-card__cta">Read More &rarr;</span>
-        </div>
+      <a class="jump" href="/ai/gnn-neutrino-reconstruction/">
+        <h3>Graph neural networks</h3>
+        <p>
+          Classifying neutrino events and estimating their energy and direction from sparse detector hits.
+        </p>
       </a>
-
-      <a class="research-card research-card--gold" href="/ai/bayesian-filtering-engineering/">
-        <span class="research-card__index">03</span>
-        <div class="research-card__content">
-          <h3>Bayesian Filtering for Motion and State Estimation</h3>
-          <p>
-            Unscented Kalman filtering for motion-trajectory estimation and particle filtering for state
-            estimation in nonlinear, partially observed systems.
-          </p>
-          <span class="research-card__cta">Read More &rarr;</span>
-        </div>
-      </a>
-
+      <article>
+        <h3>Bayesian filtering</h3>
+        <p>
+          Estimating trajectories with unscented Kalman filters and inferring hidden states with particle
+          filters.
+        </p>
+      </article>
     </div>
   </section>
 
-  <section id="experiments" class="home-section home-section--experiments">
-    <div class="section-heading">
-      <p class="section-kicker">Experiments &amp; Collaborations</p>
+  <section id="experiments">
+    <div class="row"><h2>Experiments &amp; Collaborations</h2></div>
+    <div class="experiments">
+      <a class="exp" href="/experiments/sprit-riken-samurai/">
+        <img
+          src="/assets/images/home/sprit-riken.webp"
+          width="1190" height="893"
+          loading="lazy"
+          alt="The SπRIT Collaboration at RIKEN’s SAMURAI terminal"
+        />
+        <h3>SπRIT at RIKEN</h3>
+        <small>Japan · May–June and November 2024</small>
+        <p>
+          I helped prepare the experiment and operated detectors and electronics during the November beam
+          campaign at SAMURAI.
+        </p>
+      </a>
+      <a class="exp" href="/experiments/slegs-beam-test-ssrf/">
+        <img
+          src="/assets/images/home/slegs-ssrf.webp"
+          width="1300" height="599"
+          loading="lazy"
+          alt="The SLEGS beam test team at SSRF"
+        />
+        <h3>SLEGS Beam Test at SSRF</h3>
+        <small>Shanghai, China · January 2025</small>
+        <p>
+          I used photon beams and Geant4 simulations to calibrate the response of CSHINE-Gamma CsI(Tl)
+          detectors.
+        </p>
+      </a>
     </div>
-
-    <div class="experience-list">
-      <div class="experience-item">
-        <div class="experience-item__content">
-          <h3>CSHINE Experiment</h3>
-          <p>
-            Heavy-ion collision experiment for high-energy \(\gamma\)-ray measurement, detector response,
-            and short-range-correlation studies.
-          </p>
-        </div>
-        <div class="experience-item__meta">
-          <span>Lanzhou, China</span>
-          <time>2024</time>
-        </div>
+    <div class="experiments misc">
+      <div>
+        <h3>CSHINE</h3>
+        <p>
+          Measuring hard γ rays from heavy-ion collisions in Lanzhou to study short-range correlations in
+          nuclei.
+        </p>
       </div>
-
-      <a class="experience-item experience-item--link" href="/experiments/slegs-beam-test-ssrf/">
-        <div class="experience-item__content">
-          <h3>SLEGS Beam Test at SSRF</h3>
-          <p>
-            High-energy \(\gamma\)-ray response calibration of CsI(Tl) crystals at SLEGS/SSRF, combining
-            quasi-monochromatic photon beams, detector readout, and Geant4 simulations to validate
-            CSHINE-Gamma performance.
-          </p>
-          <span class="research-card__cta">Read More &rarr;</span>
-        </div>
-        <div class="experience-item__meta">
-          <span>Shanghai, China</span>
-          <time>Jan. 2025</time>
-        </div>
-      </a>
-
-      <div class="experience-item">
-        <div class="experience-item__content">
-          <h3>TRIDENT Collaboration</h3>
-          <p>
-            Contributed to simulation studies for the TRIDENT deep-sea neutrino telescope array, evaluating its
-            potential for atmospheric-neutrino oscillation parameter measurements.
-          </p>
-        </div>
-        <div class="experience-item__meta">
-          <span>Shanghai, China</span>
-          <time>2024-present</time>
-        </div>
+      <div>
+        <h3>Hai-Ling / TRIDENT</h3>
+        <p>
+          Simulating deep-sea Cherenkov arrays for measurements of atmospheric neutrino oscillation
+          parameters.
+        </p>
       </div>
-
-      <a class="experience-item experience-item--link" href="/experiments/sprit-riken-samurai/">
-        <div class="experience-item__content">
-          <h3>S&pi;RIT Experiment</h3>
-          <p>
-            Contributed to S&pi;RIT experiment preparation in May&ndash;June 2024 and detector and electronics
-            operations during the November 2024 beam campaign at RIKEN.
-          </p>
-          <span class="research-card__cta">Read More &rarr;</span>
-        </div>
-        <div class="experience-item__meta">
-          <span>RIKEN, Japan</span>
-          <time>May&ndash;Jun. &amp; Nov. 2024</time>
-        </div>
-      </a>
     </div>
   </section>
 
-  {% if site.data.news %}
-  <section id="news" class="home-section home-section--compact">
-    <div class="section-heading">
-      <p class="section-kicker">Recent Highlights</p>
-    </div>
-
-    <div class="news-list">
-      {% for item in site.data.news limit:5 %}
-        <div class="news-item{% if forloop.first %} news-item--latest{% endif %}">
-          <div class="news-item__date">
-            <time>{{ item.date }}</time>
-          </div>
-          <div class="news-item__body">
-            {% if item.category %}
-              <span class="news-item__category">{{ item.category }}</span>
-            {% endif %}
-            {% if item.title %}
-              <h3>{{ item.title }}</h3>
-            {% endif %}
-            {% if item.location %}
-              <p class="news-item__location">{{ item.location }}</p>
-            {% endif %}
-            <div class="news-item__text">
-              {{ item.text | markdownify }}
-            </div>
-          </div>
-        </div>
+  <section class="split news" id="news">
+    <h2>Recent Highlights</h2>
+    <ul>
+      {% for item in site.data.news limit:4 %}
+        <li>
+          <time>{{ item.date }}</time>
+          <span>{{ item.text | escape }}</span>
+        </li>
       {% endfor %}
-    </div>
-  </section>
-  {% endif %}
-
-  <section id="education" class="home-section">
-    <div class="section-heading">
-      <p class="section-kicker">Education</p>
-    </div>
-
-    <ul class="cv-list cv-list--education">
-      <li class="cv-list__item">
-        <div class="cv-list__content">
-          <span class="cv-list__institution">Tsinghua University</span>
-          <span class="cv-list__degree">Ph.D. Candidate in Physics</span>
-          <span class="cv-list__detail">
-            <span>Research Area: Experimental Nuclear Physics</span>
-            <span class="cv-list__separator" aria-hidden="true">&middot;</span>
-            <span>Advisor: Prof. <a href="https://inspirehep.net/authors/1062622" target="_blank" rel="noopener">Zhigang Xiao</a></span>
-          </span>
-        </div>
-        <time>2022 - Present</time>
-      </li>
-      <li class="cv-list__item">
-        <div class="cv-list__content">
-          <span class="cv-list__institution">South China Normal University</span>
-          <span class="cv-list__degree">B.S. in Optoelectronic Information Science and Engineering</span>
-          <span class="cv-list__detail">
-            <span>Undergraduate Advisors: Prof. Hongxi Xing and Prof. Jiahui Huang</span>
-          </span>
-        </div>
-        <time>2018 - 2022</time>
-      </li>
     </ul>
   </section>
-
-  <section id="awards" class="home-section">
-    <div class="section-heading">
-      <p class="section-kicker">Selected Awards</p>
-    </div>
-
-    <ul class="cv-list">
-      <li class="cv-list__item">
-        <span class="cv-list__text">National Scholarship for Doctoral Students</span>
-        <time>2026</time>
-      </li>
-      <li class="cv-list__item">
-        <span class="cv-list__text">First-class Comprehensive Scholarship, Tsinghua University</span>
-        <time>2025</time>
-      </li>
-      <li class="cv-list__item">
-        <span class="cv-list__text">Second-class Comprehensive Scholarship, Tsinghua University</span>
-        <time>2024</time>
-      </li>
-      <li class="cv-list__item">
-        <span class="cv-list__text">Outstanding Teaching Assistant, Tsinghua University</span>
-        <time>2024</time>
-      </li>
-      <li class="cv-list__item">
-        <span class="cv-list__text">Third Prize, National Undergraduate Math Competition Final Round, Non-Math Major</span>
-        <time>2021</time>
-      </li>
-      <li class="cv-list__item">
-        <span class="cv-list__text">First Prize, China Undergraduate Mathematical Contest in Modeling, CUMCM</span>
-        <time>2020</time>
-      </li>
-    </ul>
-  </section>
-
-  <section id="downloads" class="home-section home-section--downloads">
-    <div class="section-heading">
-      <p class="section-kicker">Downloads</p>
-    </div>
-
-    <div class="download-actions">
-      <a class="download-button download-button--primary" href="{{ site.author.cv | relative_url }}" target="_blank" rel="noopener">
-        <i class="fas fa-file-pdf" aria-hidden="true"></i>
-        <span>Curriculum Vitae</span>
-      </a>
-
-      <a class="download-button" href="{{ site.author.publication_list | relative_url }}" target="_blank" rel="noopener">
-        <i class="fas fa-file-pdf" aria-hidden="true"></i>
-        <span>Publication List</span>
-      </a>
-
-      <a class="download-button" href="{{ '/assets/files/Junhuai_Xu_Research_Statement.pdf' | relative_url }}" target="_blank" rel="noopener">
-        <i class="fas fa-file-pdf" aria-hidden="true"></i>
-        <span>Research Statement</span>
-      </a>
-    </div>
-  </section>
-
-  {% comment %}
-  <div class="visitor-map" aria-label="Visitor map">
-    <div id="clustr_globe_container">
-      <script>
-        (function () {
-          var container = document.getElementById("clustr_globe_container");
-          var globe = document.createElement("script");
-          globe.type = "text/javascript";
-          globe.id = "clstr_globe";
-          globe.src = "https://cdn.clustrmaps.com/globe.js?d=0y7sxcbqs8DpRDKtY8hidLM1WXMbALHYbCdxnPx6ZkY";
-          globe.onerror = function () {
-            globe.remove();
-            var fallback = document.createElement("script");
-            fallback.type = "text/javascript";
-            fallback.id = "clstr_globe";
-            fallback.src = "https://clustrmaps.com/globe.js?d=0y7sxcbqs8DpRDKtY8hidLM1WXMbALHYbCdxnPx6ZkY";
-            container.appendChild(fallback);
-          };
-          container.appendChild(globe);
-        })();
-      </script>
-    </div>
+  <div class="pair cv">
+    <section id="education">
+      <h2>Education</h2>
+      <ul>
+        <li>
+          <div>
+            <h3>Tsinghua University</h3>
+            <p>Ph.D. Candidate in Physics</p>
+            <small>
+              Experimental nuclear physics · Advisor: Prof.
+              <a href="https://inspirehep.net/authors/1062622">Zhigang Xiao</a>
+            </small>
+          </div>
+          <time>2022–Present</time>
+        </li>
+        <li>
+          <div>
+            <h3>South China Normal University</h3>
+            <p>B.S. in Optoelectronic Information Science and Engineering</p>
+          </div>
+          <time>2018–2022</time>
+        </li>
+      </ul>
+    </section>
+    <section id="awards">
+      <h2>Selected Awards</h2>
+      <ul>
+        <li>
+          National Scholarship for Doctoral Students
+          <time>2026</time>
+        </li>
+        <li>
+          First-class Comprehensive Scholarship, Tsinghua University
+          <time>2025</time>
+        </li>
+        <li>
+          Outstanding Teaching Assistant, Tsinghua University
+          <time>2024</time>
+        </li>
+        <li>
+          First Prize, China Undergraduate Mathematical Contest in Modeling
+          <time>2020</time>
+        </li>
+      </ul>
+    </section>
   </div>
-  {% endcomment %}
+
+  <script>
+    {% include neutrino-animation.js %}
+  </script>
 </div>

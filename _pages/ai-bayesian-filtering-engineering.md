@@ -1,9 +1,7 @@
 ---
-layout: single
+layout: profile
 title: "Bayesian Filtering for Motion and State Estimation"
 permalink: /ai/bayesian-filtering-engineering/
-author_profile: true
-hide_title: true
 excerpt: "Unscented Kalman filtering for motion-trajectory estimation and particle filtering for state estimation."
 ---
 

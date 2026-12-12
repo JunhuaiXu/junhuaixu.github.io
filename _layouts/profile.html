@@ -1,0 +1,64 @@
+---
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    {% assign asset_version = site.github.build_revision | default: site.time %}
+    {% include head.html %}
+    <meta name="theme-color" content="#fbfbf8">
+    {% if page.url == '/' %}
+      <link rel="stylesheet" href="/assets/css/illustrations.css?v={{ asset_version | url_encode }}">
+    {% else %}
+      <link rel="stylesheet" href="/assets/css/research.css?v={{ asset_version | url_encode }}">
+    {% endif %}
+    {% if page.math %}
+      {% include mathjax.html %}
+    {% endif %}
+  </head>
+  <body id="top">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/#about" aria-label="Junhuai Xu, home">JX<b>.</b></a>
+        <nav class="links" id="nav" aria-label="Main">
+          {% for link in site.data.navigation.main %}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {% endfor %}
+        </nav>
+        <a class="right" href="mailto:{{ site.author.email }}">Email ↗</a>
+        <button type="button" class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button>
+      </div>
+    </header>
+    <main class="wrap">
+      {{ content }}
+    </main>
+    <footer>
+      <div class="wrap bottom">
+        <a href="mailto:{{ site.author.email }}">{{ site.author.email }} ↗</a>
+        <div class="footlinks">
+          {% include profile-links.html %}
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const menu = document.querySelector('.menu');
+      const nav = document.getElementById('nav');
+
+      function setMenu(open) {
+        nav.classList.toggle('open', open);
+        menu.setAttribute('aria-expanded', String(open));
+        menu.textContent = open ? 'Close ×' : 'Menu ☰';
+      }
+
+      menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+      nav.addEventListener('click', () => setMenu(false));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && nav.classList.contains('open')) {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+    </script>
+    {% include analytics.html %}
+  </body>
+</html>

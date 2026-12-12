@@ -1,9 +1,8 @@
 ---
-layout: single
+layout: profile
 title: "Correlation Function Imaging"
 permalink: /research/correlation-function-imaging/
-author_profile: true
-hide_title: true
+math: true
 excerpt: "Imaging femtoscopic freeze-out sources from two-particle correlations."
 ---
 

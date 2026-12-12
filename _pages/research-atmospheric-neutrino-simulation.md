@@ -1,17 +1,16 @@
 ---
-layout: single
+layout: profile
 title: "Atmospheric Neutrino Simulation"
 permalink: /research/atmospheric-neutrino-simulation/
-author_profile: true
-hide_title: true
-excerpt: "Exploring compact deep-sea Cherenkov arrays for GeV atmospheric-neutrino oscillation measurements."
+math: true
+excerpt: "Comparing deep-sea Cherenkov array configurations for GeV atmospheric-neutrino oscillation measurements."
 ---
 
 <div class="research-detail research-story atmospheric-story">
   <section class="detail-hero">
     <p class="section-kicker">Physics Research</p>
     <h1>Atmospheric Neutrino Simulation</h1>
-    <p class="detail-subtitle">A compact deep-sea Cherenkov concept for GeV atmospheric-neutrino oscillations</p>
+    <p class="detail-subtitle">Deep-sea array design and sensitivity to GeV atmospheric neutrino oscillations</p>
   </section>
 
   <section class="detail-section">
@@ -75,7 +74,7 @@ excerpt: "Exploring compact deep-sea Cherenkov arrays for GeV atmospheric-neutri
   </section>
 
   <section class="detail-section">
-    <h2>The Hai-Ling/TRIDENT Opportunity</h2>
+    <h2>Detector Modeling for Hai-Ling/TRIDENT</h2>
     <p>
       TRIDENT, nicknamed Hai-Ling, is being developed in the South China Sea as a next-generation deep-sea
       neutrino telescope for high-energy astrophysical source discovery and all-flavor observations. Its
@@ -84,28 +83,25 @@ excerpt: "Exploring compact deep-sea Cherenkov arrays for GeV atmospheric-neutri
       methods, and the simulation and deployment framework needed for a large underwater array.
     </p>
     <p>
-      These environmental measurements and detector technologies create an opportunity to investigate a
-      complementary question at lower energy. The sparse, large-volume geometry favored for high-energy source
-      searches is not automatically optimal for GeV atmospheric neutrinos. Our study therefore uses the South
-      China Sea environment and related detector technologies as inputs to a separate, GeV-oriented compact
-      reference geometry.
+      We use the measured water properties and optical module response to simulate different detector
+      layouts. At GeV energies, the spacing of modules along each string and the distance between strings
+      influence how many photons reach the sensors and how well the event can be reconstructed.
     </p>
   </section>
 
   <section class="detail-section">
-    <h2>Why a More Compact Detector Array?</h2>
+    <h2>How Does Array Geometry Affect Reconstruction?</h2>
     <p>
-      GeV neutrino interactions produce less Cherenkov light and more spatially compact event patterns than
-      TeV to PeV events. A GeV-oriented detector therefore requires denser optical sampling, adequate containment,
-      and calibrated timing and charge measurements. These features set the energy threshold and determine
-      whether direction, energy, and topology can be reconstructed precisely enough for the oscillation structure
-      to survive detector smearing.
+      GeV neutrino interactions produce less Cherenkov light than TeV to PeV events. For a fixed number of
+      optical modules, closer spacing can improve light collection but reduces the instrumented volume.
+      We study this trade-off through its effects on event selection, topology classification, and the
+      resolution of reconstructed energy and zenith angle.
     </p>
     <div class="result-box atmospheric-question">
       <span class="result-box__label">Research question</span>
       <strong>
-        Can a compact deep-sea Cherenkov array retain enough topology, direction, and energy information to
-        support an atmospheric-neutrino oscillation measurement in the GeV range?
+        How do different array configurations affect the precision with which we can measure
+        atmospheric neutrino oscillation parameters?
       </strong>
     </div>
     <ul class="clean-list">

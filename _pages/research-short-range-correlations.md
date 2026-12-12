@@ -1,9 +1,8 @@
 ---
-layout: single
+layout: profile
 title: "Short-Range Correlations in Nuclei"
 permalink: /research/short-range-correlations/
-author_profile: true
-hide_title: true
+math: true
 excerpt: "Constraining high-momentum nucleons with bremsstrahlung gamma rays."
 ---
 

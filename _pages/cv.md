@@ -1,9 +1,7 @@
 ---
-layout: single
+layout: profile
 title: "Curriculum Vitae"
 permalink: /cv/
-author_profile: true
-hide_title: true
 excerpt: "Curriculum vitae and academic materials for Junhuai Xu."
 redirect_from:
   - /resume
@@ -18,13 +16,12 @@ redirect_from:
 
   <section class="detail-section">
     <p>
-      I am a Ph.D. candidate in Experimental Nuclear Physics at Tsinghua University, expecting to graduate in
-      June 2027. My research combines detector calibration and response simulation with inverse reconstruction,
-      statistical inference, and graph-based machine learning for nuclear and neutrino experiments.
+      I defended my doctoral dissertation in experimental nuclear physics at Tsinghua University on
+      November 25, 2026. Degree conferral is expected in December 2026.
     </p>
     <p>
-      The downloadable materials below provide my current research experience, publication record, technical
-      background, and future research directions.
+      My research combines detector calibration and response simulation with inverse reconstruction,
+      statistical inference, and graph neural networks for nuclear and neutrino experiments.
     </p>
   </section>
 

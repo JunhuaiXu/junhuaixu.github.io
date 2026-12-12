@@ -1,11 +1,10 @@
 ---
-layout: single
+layout: profile
 title: "SLEGS Beam Test at SSRF"
 permalink: /experiments/slegs-beam-test-ssrf/
 redirect_from:
   - /research/slegs-beam-test/
-author_profile: true
-hide_title: true
+math: true
 excerpt: "High-energy gamma-ray response calibration of CsI(Tl) crystals for CSHINE-Gamma."
 ---
 
