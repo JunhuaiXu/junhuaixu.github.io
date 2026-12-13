@@ -9,6 +9,7 @@
   --link: #096f6b;
   --line: #cfdbd8;
   --serif: Baskerville, "Iowan Old Style", Georgia, serif;
+  --arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 10h16m-6-6 6 6-6 6' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 body {
   margin: 0;
@@ -105,6 +106,43 @@ header {
 .menu {
   display: none;
 }
+.menu[aria-expanded="false"] path:last-child,
+.menu[aria-expanded="true"] path:first-child {
+  display: none;
+}
+/* Draw navigation arrows without relying on the device's symbol font. */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+}
+.arrow-link::after,
+.work h3::after,
+.exp h3::after,
+.papers a::after,
+.jump::after,
+.visual-step::after {
+  content: "";
+  display: block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask: var(--arrow-icon) center / contain no-repeat;
+  mask: var(--arrow-icon) center / contain no-repeat;
+}
+.arrow-link.external::after,
+.exp h3::after,
+.papers a::after,
+.jump::after {
+  transform: rotate(-45deg);
+}
+.arrow-link.down::after {
+  transform: rotate(90deg);
+}
+.arrow-link.up::after {
+  transform: rotate(-90deg);
+}
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 30%;
@@ -157,8 +195,6 @@ header {
   color: #fff;
   padding: 11px 20px;
   border-radius: 4px;
-  display: inline-flex;
-  align-items: center;
   gap: 18px;
 }
 .btn:hover {
@@ -231,15 +267,11 @@ h3 {
   margin: 20px 0 9px;
   gap: 5px;
 }
-.work h3:after,
-.exp h3:after,
-.jump:after {
-  content: "↗";
-  font: 20px/1 Arial;
+.work h3::after,
+.exp h3::after,
+.jump::after {
+  font-size: 18px;
   color: var(--link);
-}
-.work h3:after {
-  content: "→";
 }
 .work p,
 .exp p,
@@ -324,8 +356,8 @@ h3 {
   font-style: normal;
   margin-top: 4px;
 }
-.papers b {
-  font-weight: 400;
+.papers a::after {
+  font-size: 16px;
   color: var(--link);
 }
 .split {
@@ -513,7 +545,9 @@ footer a:hover {
     font-size: 32px;
   }
   .menu {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     color: var(--ink);
     border: none;
     font:

@@ -32,12 +32,9 @@ redirect_from:
       </p>
     </div>
     <div class="actions">
-      <a class="btn" href="{{ site.author.cv }}">
-        CV
-        <span>↗</span>
-      </a>
-      <a href="#papers">Publications ↓</a>
-      <a href="{{ site.author.googlescholar | escape }}">Google Scholar ↗</a>
+      <a class="btn arrow-link external" href="{{ site.author.cv }}">CV</a>
+      <a class="arrow-link down" href="#papers">Publications</a>
+      <a class="arrow-link external" href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
     </div>
     <aside class="portrait">
       <img
@@ -54,7 +51,7 @@ redirect_from:
   <section id="physics-research">
     <div class="row">
       <h2>Physics Research</h2>
-      <a href="/assets/files/Junhuai_Xu_Research_Statement.pdf">Research statement ↗</a>
+      <a class="arrow-link external" href="/assets/files/Junhuai_Xu_Research_Statement.pdf">Research statement</a>
     </div>
     <div class="grid">
       <a class="work" href="/research/short-range-correlations/">
@@ -102,7 +99,7 @@ redirect_from:
   <section id="papers">
     <div class="row">
       <h2>Selected Publications</h2>
-      <a href="{{ site.author.publication_list }}">Full publication list ↗</a>
+      <a class="arrow-link external" href="{{ site.author.publication_list }}">Full publication list</a>
     </div>
     <div class="papers">
       <a href="https://doi.org/10.1103/dhz2-nl56">
@@ -117,7 +114,6 @@ redirect_from:
           </strong>
           <em>J. Xu et al. · 113, 044613</em>
         </div>
-        <b>↗</b>
       </a>
       <a href="https://doi.org/10.1103/jw1p-36pb">
         <small>
@@ -131,7 +127,6 @@ redirect_from:
           </strong>
           <em>J. Xu et al. · 7, 043174</em>
         </div>
-        <b>↗</b>
       </a>
       <a href="https://doi.org/10.1088/0256-307X/42/3/031401">
         <small>
@@ -145,7 +140,6 @@ redirect_from:
           </strong>
           <em>J. Xu et al. · 42, 031401</em>
         </div>
-        <b>↗</b>
       </a>
     </div>
   </section>

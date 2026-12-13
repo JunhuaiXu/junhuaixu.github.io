@@ -174,21 +174,13 @@
 }
 
 .visual-step::after {
-  content: "\2192";
   position: absolute;
   top: 1.18rem;
   right: -0.66rem;
   z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   width: 1.18rem;
   height: 1.18rem;
-  border-radius: 50%;
-  background: #ffffff;
   color: var(--link);
-  font-size: 0.78em;
-  font-weight: 750;
 }
 
 .visual-step:last-child::after {

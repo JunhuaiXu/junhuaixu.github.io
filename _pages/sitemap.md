@@ -16,5 +16,5 @@ permalink: /sitemap/
       {% endif %}
     {% endfor %}
   </ul>
-  <a href="/sitemap.xml">XML sitemap ↗</a>
+  <a class="arrow-link external" href="/sitemap.xml">XML sitemap</a>
 </div>
