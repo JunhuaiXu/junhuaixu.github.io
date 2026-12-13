@@ -89,58 +89,34 @@ redirect_from:
     <div class="vision">
       <h3>Research Vision</h3>
       <p>
-        I want to develop reconstruction and inference methods that show which features are supported by indirect
-        measurements and how strongly they depend on models of the instrument response. My goal is to carry those
-        uncertainties through to the final physical quantities we infer.
+        Which features of a reconstruction do the data support, and which depend on the instrument model?
+        My goal is to quantify how uncertainty in the instrument’s response affects the physical quantities
+        we infer from indirect measurements.
       </p>
     </div>
   </section>
 
   <section id="papers">
     <div class="row">
-      <h2>Selected Publications</h2>
+      <div>
+        <h2>Selected Publications</h2>
+        <p class="papers-summary">{{ site.data.selected_papers | size }} peer-reviewed articles as first author</p>
+      </div>
       <a class="arrow-link external" href="{{ site.author.publication_list }}">Full publication list</a>
     </div>
     <div class="papers">
-      <a href="https://doi.org/10.1103/dhz2-nl56">
+      {% for paper in site.data.selected_papers %}
+      <a href="https://doi.org/{{ paper.doi }}">
         <small>
-          <span>Physical Review C</span>
-          2026
+          <span>{{ paper.short_journal | default: paper.journal | escape }}</span>
+          {{ paper.month }} {{ paper.year }}
         </small>
         <div>
-          <strong>
-            Experimental study of bremsstrahlung γ-ray emission and short-range correlations in ¹²⁴Sn + ¹²⁴Sn
-            collisions at 25 MeV/nucleon
-          </strong>
-          <em>J. Xu et al. · 113, 044613</em>
+          <strong>{{ paper.title | escape | replace: '-', '&#8209;' }}</strong>
+          <em>J. Xu et al. · {{ paper.volume }}, {{ paper.article }}</em>
         </div>
       </a>
-      <a href="https://doi.org/10.1103/jw1p-36pb">
-        <small>
-          <span>Physical Review Research</span>
-          2025
-        </small>
-        <div>
-          <strong>
-            Precise measurement of short-range correlations in nuclei from bremsstrahlung γ-ray emission in
-            low-energy heavy-ion collisions
-          </strong>
-          <em>J. Xu et al. · 7, 043174</em>
-        </div>
-      </a>
-      <a href="https://doi.org/10.1088/0256-307X/42/3/031401">
-        <small>
-          <span>Chinese Physics Letters</span>
-          2025
-        </small>
-        <div>
-          <strong>
-            Imaging Freeze-Out Sources and Extracting Strong Interaction Parameters in Relativistic Heavy-Ion
-            Collisions
-          </strong>
-          <em>J. Xu et al. · 42, 031401</em>
-        </div>
-      </a>
+      {% endfor %}
     </div>
   </section>
 

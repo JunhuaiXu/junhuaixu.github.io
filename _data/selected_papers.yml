@@ -1,0 +1,41 @@
+# First-author articles, newest issue first. Keep article numbers as strings.
+- journal: Physical Review C
+  month: Apr
+  year: 2026
+  title: Experimental study of bremsstrahlung γ-ray emission and short-range correlations in ¹²⁴Sn + ¹²⁴Sn collisions at 25 MeV/nucleon
+  volume: 113
+  article: "044613"
+  doi: 10.1103/dhz2-nl56
+
+- journal: Physical Review Research
+  month: Nov
+  year: 2025
+  title: Precise measurement of short-range correlations in nuclei from bremsstrahlung gamma-ray emission in low-energy heavy-ion collisions
+  volume: 7
+  article: "043174"
+  doi: 10.1103/jw1p-36pb
+
+- journal: Nuclear Instruments and Methods in Physics Research Section A
+  short_journal: Nucl. Instrum. Methods A
+  month: Nov
+  year: 2025
+  title: Linear response of CsI(Tl) crystal to energetic photons below 20 MeV
+  volume: 1080
+  article: "170787"
+  doi: 10.1016/j.nima.2025.170787
+
+- journal: Chinese Physics Letters
+  month: Mar
+  year: 2025
+  title: Imaging Freeze-Out Sources and Extracting Strong Interaction Parameters in Relativistic Heavy-Ion Collisions
+  volume: 42
+  article: "031401"
+  doi: 10.1088/0256-307X/42/3/031401
+
+- journal: Physics Letters B
+  month: Oct
+  year: 2024
+  title: Reconstruction of Bremsstrahlung γ-rays spectrum in heavy ion reactions with Richardson-Lucy algorithm
+  volume: 857
+  article: "139009"
+  doi: 10.1016/j.physletb.2024.139009
