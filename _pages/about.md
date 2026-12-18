@@ -13,7 +13,7 @@ redirect_from:
     <div class="intro">
       <h1>Junhuai Xu</h1>
       <p class="meta">
-        <span>Ph.D. Candidate in Physics</span>
+        <span>Ph.D. in Physics</span>
         <span>Tsinghua University</span>
       </p>
     </div>
@@ -211,13 +211,13 @@ redirect_from:
         <li>
           <div>
             <h3>Tsinghua University</h3>
-            <p>Ph.D. Candidate in Physics</p>
+            <p>Ph.D. in Physics</p>
             <small>
               Experimental nuclear physics · Advisor: Prof.
               <a href="https://inspirehep.net/authors/1062622">Zhigang Xiao</a>
             </small>
           </div>
-          <time>2022–Present</time>
+          <time>2022–2026</time>
         </li>
         <li>
           <div>

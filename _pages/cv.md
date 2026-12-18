@@ -16,8 +16,8 @@ redirect_from:
 
   <section class="detail-section">
     <p>
-      I defended my doctoral dissertation in experimental nuclear physics at Tsinghua University on
-      November 25, 2026. Degree conferral is expected in December 2026.
+      I received my Ph.D. in Physics from Tsinghua University in December 2026.
+      My doctoral research focused on experimental nuclear physics.
     </p>
     <p>
       My research combines detector calibration and response simulation with inverse reconstruction,

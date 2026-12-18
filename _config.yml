@@ -87,7 +87,7 @@ analytics:
 author:
   name             : "Junhuai Xu"
   avatar           : "profile.png"
-  bio              : "Ph.D. Candidate in Experimental Nuclear Physics at Tsinghua University"
+  bio              : "Experimental nuclear physicist with a Ph.D. in Physics from Tsinghua University"
   methods:
     - group: "Physics"
       skills:
@@ -116,7 +116,7 @@ author:
   cv               : "/assets/files/Junhuai_Xu_CV.pdf"
   publication_list : "/assets/files/Junhuai_Xu_Publication_List.pdf"
   # scopus           : "https://www.scopus.com/authid/detail.uri?authorId=59154303800"
-  email            : "xjh22@mails.tsinghua.edu.cn"
+  email            : "xjh22@tsinghua.org.cn"
   researchgate     :  # example: "https://www.researchgate.net/profile/yourprofile"
   uri              :
   bitbucket        :
