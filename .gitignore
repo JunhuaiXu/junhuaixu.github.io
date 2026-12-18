@@ -1,4 +1,6 @@
 _site/
+# Private Workers project, deployed separately from GitHub Pages.
+/_analytics/
 .DS_Store
 assets/files/*.aux
 assets/files/*.log

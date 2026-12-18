@@ -78,7 +78,8 @@ social:
 
 # Analytics
 analytics:
-  provider               : false # false (default), "google", "google-universal", "custom"
+  provider               : "custom"
+  endpoint               : "https://jx-visits.jx-private-analytics.workers.dev"
   google:
     tracking_id          :
 
@@ -150,6 +151,7 @@ include:
   - .htaccess
   - _pages
 exclude:
+  - _analytics
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

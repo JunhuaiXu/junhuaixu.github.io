@@ -1,3 +1,4 @@
-<!-- start custom analytics snippet -->
-
-<!-- end custom analytics snippet -->
+{% if site.analytics.endpoint != empty and site.analytics.endpoint and jekyll.environment == "production" %}
+  <script defer src="/assets/js/site-events.js?v={{ asset_version | url_encode }}"
+          data-origin="{{ site.analytics.endpoint | escape }}"></script>
+{% endif %}
